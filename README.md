@@ -15,6 +15,14 @@ python main.py
 
 The included `sample_docs/sample_contract.docx` uses fictional data for testing. Mock mode makes no network calls and creates an extractive preview, not an AI summary.
 
+## Streamlit interface
+
+```powershell
+python -m streamlit run streamlit_app.py --server.address 127.0.0.1
+```
+
+Upload PDF/DOCX or select the sample contract. Compare original and pseudonymized text, add exact values to hide (one per line), then summarize offline or through the configured API. API mode requires a review checkbox; changing the document, anonymized text, or mode clears that approval and the previous summary. Download text, mapping and summary separately. Manual matching is case-sensitive. This interface adds manual review, not NER. Run locally for sensitive documents; temporary uploads are deleted after extraction, while extracted text remains in session memory.
+
 ## API mode
 
 ```powershell
@@ -76,6 +84,7 @@ src/extractor.py
 src/anonymizer.py
 src/summarizer.py
 main.py
+streamlit_app.py
 requirements.txt
 .env.example
 .gitignore

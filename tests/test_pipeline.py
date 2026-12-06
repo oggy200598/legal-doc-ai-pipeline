@@ -28,6 +28,13 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(len(mapping), 3)
         self.assertEqual(restore(result, mapping), text)
 
+    def test_manual_values_override_partial_matches(self):
+        text = "Contact alex@example.com today. Contact alex@example.com today."
+        result, mapping = anonymize(text, manual_values=["alex", "Contact alex@example.com"])
+        self.assertNotIn("alex", result)
+        self.assertEqual(len(mapping), 1)
+        self.assertEqual(restore(result, mapping), text)
+
     def test_docx_includes_tables_and_header(self):
         from docx import Document
         with TemporaryDirectory() as directory:

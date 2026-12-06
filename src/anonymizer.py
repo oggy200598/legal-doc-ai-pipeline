@@ -19,8 +19,13 @@ PATTERNS = [
 ]
 
 
-def anonymize(text: str) -> tuple[str, dict[str, str]]:
+def anonymize(text: str, manual_values: list[str] | None = None) -> tuple[str, dict[str, str]]:
     candidates = []
+    # Explicit user selections take precedence over automatic partial matches.
+    for value in sorted(set(manual_values or []), key=len, reverse=True):
+        if value and not value.isspace():
+            for match in re.finditer(re.escape(value), text):
+                candidates.append((-1, match.start(), match.end(), "MANUAL"))
     for priority, (kind, pattern) in enumerate(PATTERNS):
         for match in re.finditer(pattern, text, re.IGNORECASE | re.MULTILINE):
             start, end = match.span("value") if "value" in match.re.groupindex else match.span()
@@ -28,7 +33,7 @@ def anonymize(text: str) -> tuple[str, dict[str, str]]:
                 end -= 1
             candidates.append((priority, start, end, kind))
     selected = []
-    for _, start, end, kind in sorted(candidates):
+    for _, start, end, kind in sorted(candidates, key=lambda item: (item[0], -(item[2] - item[1]), item[1])):
         if end > start and not any(start < b and end > a for a, b, _ in selected):
             selected.append((start, end, kind))
 
