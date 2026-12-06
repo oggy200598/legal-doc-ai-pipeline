@@ -21,9 +21,11 @@ The included `sample_docs/sample_contract.docx` uses fictional data for testing.
 python -m streamlit run streamlit_app.py --server.address 127.0.0.1
 ```
 
-Upload PDF/DOCX or select the sample contract. Compare original and pseudonymized text, add exact values to hide (one per line), then summarize offline or through the configured API. API mode requires a review checkbox; changing the document, anonymized text, or mode clears that approval and the previous summary. Download text, mapping and summary separately. Manual matching is case-sensitive. This interface adds manual review, not NER. Run locally for sensitive documents; temporary uploads are deleted after extraction, while extracted text remains in session memory.
+Upload PDF/DOCX or select the sample contract. Compare original and pseudonymized text, add exact values to hide (one per line), then summarize through the API configured in `.env`. The interface has no mode selector and requires a review checkbox before sending. Changing the document or anonymized text clears that approval and the previous summary. Download text, mapping and summary separately. Manual matching is case-sensitive. This interface adds manual review, not NER. Run locally for sensitive documents; temporary uploads are deleted after extraction, while extracted text remains in session memory. The CLI still supports offline mock runs.
 
 ## API mode
+
+The **Restore** tab restores only the generated summary. Generate a summary first, then click **Restore original values** to preview and download `restored_summary.md`. This uses the current document's mapping locally, without an API call. Exact tokens are restored; altered tokens, omitted summary details, and original document formatting cannot be recovered. Restored downloads contain sensitive data.
 
 ```powershell
 Copy-Item .env.example .env
